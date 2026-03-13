@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Foro de Mensajes</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Foro de Mensajes</h1>
+        {% if current_user.is_authenticated %}
+            <form action="/post" method="post">
+                <textarea name="text" maxlength="500" required placeholder="Escribe tu mensaje..."></textarea>
+                <button type="submit">Publicar</button>
+            </form>
+            <a href="/logout">Cerrar sesión</a>
+        {% else %}
+            <a href="/login">Iniciar sesión</a> | <a href="/register">Registrarse</a>
+        {% endif %}
+        <hr>
+        <div class="messages">
+            {% for msg in messages %}
+                <div class="message">
+                    <span class="author">{{ msg.author.email }}</span>
+                    <span class="date">{{ msg.created_at.strftime('%d/%m/%Y %H:%M') }}</span>
+                    <p>{{ msg.text }}</p>
+                    {% if current_user.is_authenticated and msg.user_id == current_user.id %}
+                        <form action="/edit/{{ msg.id }}" method="post" style="display:inline;">
+                            <input type="text" name="text" value="{{ msg.text }}" maxlength="500" required>
+                            <button type="submit">Editar</button>
+                        </form>
+                        <form action="/delete/{{ msg.id }}" method="post" style="display:inline;">
+                            <button type="submit">Borrar</button>
+                        </form>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

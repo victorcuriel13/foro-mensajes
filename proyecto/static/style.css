@@ -1,0 +1,77 @@
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f6f8;
+    margin: 0;
+    padding: 0;
+}
+.container {
+    max-width: 600px;
+    margin: 40px auto;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    padding: 32px;
+}
+h1, h2 {
+    color: #2c3e50;
+    margin-bottom: 24px;
+}
+form {
+    margin-bottom: 24px;
+}
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    font-size: 16px;
+}
+button {
+    background: #3498db;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+button:hover {
+    background: #2980b9;
+}
+.messages {
+    margin-top: 24px;
+}
+.message {
+    background: #f9fafb;
+    border: 1px solid #e1e4e8;
+    border-radius: 4px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+.author {
+    font-weight: bold;
+    color: #34495e;
+}
+.date {
+    float: right;
+    color: #888;
+    font-size: 14px;
+}
+p {
+    margin: 8px 0 0 0;
+}
+hr {
+    margin: 32px 0;
+    border: none;
+    border-top: 1px solid #e1e4e8;
+}
+a {
+    color: #3498db;
+    text-decoration: none;
+    margin-right: 8px;
+}
+a:hover {
+    text-decoration: underline;
+}
